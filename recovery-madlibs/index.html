@@ -1,0 +1,642 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Recovery Mad Libs — Group Edition</title>
+  <meta name="description" content="A trauma‑informed, giggle‑friendly Mad Libs builder for recovery groups.">
+  <style>
+    :root{
+      --bg:#0f172a;           /* slate-900 */
+      --panel:#111827;        /* gray-900 */
+      --muted:#9ca3af;        /* gray-400 */
+      --text:#e5e7eb;         /* gray-200 */
+      --accent:#a78bfa;       /* violet-400 */
+      --accent-2:#34d399;     /* emerald-400 */
+      --danger:#fb7185;       /* rose-400 */
+      --card:#1f2937;         /* gray-800 */
+      --chip:#334155;         /* slate-700 */
+      --border:#374151;       /* gray-700 */
+    }
+    *{box-sizing:border-box}
+    html,body{height:100%}
+    body{
+      margin:0;
+      background:linear-gradient(180deg, var(--bg), #0b1222 60%);
+      color:var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", "Apple Color Emoji", "Segoe UI Emoji";
+      line-height:1.45;
+    }
+    .container{
+      max-width:1100px; margin:0 auto; padding:24px;
+    }
+    header{
+      display:flex; gap:16px; align-items:center; justify-content:space-between; flex-wrap:wrap;
+      margin-bottom:18px;
+    }
+    .brand{
+      display:flex; align-items:center; gap:12px;
+    }
+    .logo{
+      width:42px; height:42px; border-radius:12px; background:radial-gradient(circle at 30% 30%, var(--accent), var(--accent-2));
+      display:grid; place-items:center; font-size:22px; font-weight:700; color:#0b0f1a; border:1px solid #00000040;
+    }
+    .title{font-size:20px; font-weight:800; letter-spacing:.3px}
+    .subtitle{font-size:12px; color:var(--muted)}
+    .row{display:flex; gap:18px; flex-wrap:wrap}
+    .col{flex:1 1 360px}
+    .card{
+      background:linear-gradient(180deg, var(--card), #172033);
+      border:1px solid var(--border);
+      border-radius:18px; padding:18px;
+      box-shadow: 0 12px 30px #00000040, inset 0 1px 0 #ffffff0a;
+    }
+    h2{font-size:16px; margin:0 0 10px 0}
+    label{font-size:12px; color:var(--muted); display:block; margin-bottom:6px}
+    select, input[type="text"], textarea{
+      width:100%; padding:12px 14px; border-radius:12px; border:1px solid var(--border);
+      background:#0b1222; color:var(--text); outline:none;
+    }
+    textarea{min-height:110px; resize:vertical}
+    .controls{display:flex; gap:10px; flex-wrap:wrap; margin-top:12px}
+    button{
+      border:1px solid var(--border); background:#0b1222; color:var(--text);
+      padding:10px 14px; border-radius:12px; cursor:pointer;
+      transition:transform .06s ease, background .2s ease, border-color .2s ease;
+    }
+    button:hover{transform:translateY(-1px); border-color:var(--accent);}
+    .btn-accent{background:linear-gradient(180deg,var(--accent),#7c6bf4); border:none; color:#0b0f1a; font-weight:700}
+    .btn-ghost{background:#0b1222; }
+    .btn-danger{background:linear-gradient(180deg,#fb7185,#f43f5e); border:none; color:#0b0f1a; font-weight:700}
+    .tag{display:inline-flex; gap:6px; align-items:center; padding:6px 10px; border-radius:999px; background:var(--chip); font-size:12px; color:#cbd5e1; border:1px solid #00000025}
+    .stack{display:flex; gap:8px; flex-wrap:wrap}
+    .field{
+      padding:12px; border:1px dashed #3b4154; border-radius:12px; background:#0b1222;
+      margin-bottom:10px;
+    }
+    .field-row{display:flex; gap:8px; align-items:center}
+    .field-row input{flex:1}
+    .chipbar{display:flex; gap:8px; flex-wrap:wrap; margin-top:8px}
+    .chip{
+      padding:6px 10px; border-radius:999px; background:#141c31; border:1px solid #2a3350; cursor:pointer; font-size:12px;
+    }
+    .chip:hover{border-color:var(--accent)}
+    .hint{font-size:11px; color:#9aa4be}
+    .output{
+      white-space:pre-wrap; background:#0b1222; padding:14px; border-radius:12px; border:1px solid var(--border); min-height:90px
+    }
+    .footer{
+      margin-top:18px; font-size:12px; color:#8aa0c7;
+    }
+    .pill{
+      display:inline-flex; align-items:center; gap:8px; padding:8px 10px; border-radius:999px; border:1px solid var(--border);
+      background:#0b1222; font-size:12px;
+    }
+    .progress{
+      height:8px; border-radius:999px; background:#111827; border:1px solid #273245; overflow:hidden;
+    }
+    .bar{height:100%; width:0; background:linear-gradient(90deg,var(--accent), var(--accent-2))}
+    .two-col{display:grid; grid-template-columns:1fr; gap:12px}
+    @media(min-width:900px){ .two-col{grid-template-columns:1fr 1fr} }
+    .kbd{font-family:ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, "Liberation Mono", monospace; font-size:12px; padding:2px 6px; border:1px solid #334155; border-radius:6px; background:#0b1222}
+    .small{font-size:12px}
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div class="brand">
+        <div class="logo">🎙️</div>
+        <div>
+          <div class="title">Recovery Mad Libs — Group Edition</div>
+          <div class="subtitle">Lower-friction lyric & script prompts for early-recovery brains. Humor welcome. Dignity required.</div>
+        </div>
+      </div>
+      <div class="stack">
+        <span class="pill">⌨️ <span class="small">Tab through fields</span></span>
+        <span class="pill">🖨️ <span class="small">Print to PDF</span></span>
+        <span class="pill">🔒 <span class="small">No external libraries</span></span>
+      </div>
+    </header>
+
+    <div class="row">
+      <div class="col card">
+        <h2>1) Pick a Template</h2>
+        <div class="two-col">
+          <div>
+            <label for="category">Category</label>
+            <select id="category" aria-label="Template category"></select>
+          </div>
+          <div>
+            <label for="template">Template</label>
+            <select id="template" aria-label="Template title"></select>
+          </div>
+        </div>
+
+        <div style="margin-top:12px">
+          <div class="stack">
+            <span class="tag">🎧 Recovery Radio</span>
+            <span class="tag">🧠 Trauma‑informed</span>
+            <span class="tag">🤣 Humor‑friendly</span>
+            <span class="tag">🕊️ Gentle Mode available</span>
+          </div>
+        </div>
+
+        <div class="controls">
+          <button id="showTemplateText" class="btn-ghost">Preview raw template</button>
+          <button id="resetAll" class="btn-danger">Reset</button>
+        </div>
+
+        <div id="templateRaw" class="output" style="margin-top:10px; display:none"></div>
+      </div>
+
+      <div class="col card">
+        <h2>2) Tone Pack (for suggestions)</h2>
+        <label for="tone">Suggestion Tone</label>
+        <select id="tone" aria-label="Tone pack for random suggestions">
+          <option value="standard">Standard Recovery</option>
+          <option value="angel">🕊️ Angel (gentle/affirming)</option>
+          <option value="cynic">😈 Cynics Anonymous (sarcastic)</option>
+          <option value="shadow">🪞 Shadow Work (heavy hitters)</option>
+        </select>
+        <div class="controls">
+          <button id="randomAll" class="btn-accent">Auto‑fill All Fields</button>
+          <button id="clearAll" class="btn-ghost">Clear All Fields</button>
+        </div>
+        <div class="footer">Tip: In “Group Pass” mode, each person fills only the next field. Toggle below.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col card">
+        <h2>3) Fill the Blanks</h2>
+        <div id="fields"></div>
+      </div>
+      <div class="col card">
+        <h2>4) Group Pass Mode</h2>
+        <label><input type="checkbox" id="groupMode"> Enable one‑field‑at‑a‑time</label>
+        <div class="progress" style="margin:10px 0 8px"><div class="bar" id="progressBar"></div></div>
+        <div class="controls">
+          <button id="prevField" class="btn-ghost">◀ Prev</button>
+          <button id="nextField" class="btn-accent">Next ▶</button>
+        </div>
+        <div class="footer">“Next” reveals one new field at a time so participation is shared and pressure is low.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <div class="col card">
+        <h2>5) Generate</h2>
+        <div class="controls">
+          <button id="build" class="btn-accent">Generate Text</button>
+          <button id="copyOut" class="btn-ghost">Copy Output</button>
+          <button id="downloadTxt" class="btn-ghost">Download .txt</button>
+          <button id="printOut" class="btn-ghost">Print / Save PDF</button>
+        </div>
+        <div id="output" class="output" style="margin-top:12px" aria-live="polite"></div>
+      </div>
+
+      <div class="col card">
+        <h2>Safety & Framing</h2>
+        <div class="footer">
+          This tool uses humor to reduce shame and spark connection — never to minimize pain. Start with a framing like: <br><br>
+          <span class="kbd">“Play is how we heal. You can be silly or serious — both belong here. Share only what feels safe today.”</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="footer">
+      Built for GitHub Pages. Single file. Privacy‑friendly. — © Recovery Radio Tools
+    </div>
+  </div>
+
+  <script>
+  // ---------- Tone Packs: suggestion vocab ----------
+  const TONE = {
+    standard: {
+      value: ["calm","honesty","connection","rest","health","boundaries","courage","kindness","patience","gratitude"],
+      trigger: ["panic","loneliness","boredom","anger","shame","stress","HALT","self-doubt","comparison","people-pleasing"],
+      negative_thought: ["I can't do this","I'm a failure","Nothing matters","I always mess up","No one gets it"],
+      mantra: ["one minute at a time","I can ride this wave","urge ≠ command","feelings are weather","I choose my next step"],
+      number: ["3","4","5","6","7","8"],
+      support_person: ["my sponsor","my future self","my roommate","my counselor","my sibling","a safe friend"],
+      urge_reason: ["I was triggered","I felt lonely","I had a win and crashed after","it was payday","someone offered","I was tired and hungry"],
+      unhelpful_action: ["doomscroll","ghost everyone","skip meals","overcommit","argue with myself","drive by old places"],
+      small_action: ["step outside","drink water","walk 5 minutes","play a song","journal three lines","text 'SOS'"],
+      rating: ["6","7","8","9","10"],
+      emotion: ["hopeful","angry","sad","numb","grateful","scared","proud"],
+      body_signal: ["tight chest","racing thoughts","shaky hands","jaw clench","butterflies","heavy shoulders"],
+      place: ["the group room","my porch","the break area","the chapel","the courtyard"],
+      value_noun: ["dignity","truth","health","love","freedom","stability","presence"],
+      tool: ["box breathing","5-4-3-2-1","urge surfing","name-it-to-tame-it","call a friend","mindful walk"]
+    },
+    angel: {
+      value: ["gentleness","self-compassion","rest","softness","safety","warmth","belonging"],
+      trigger: ["old grief","overwhelm","loneliness","tiredness","self-criticism"],
+      negative_thought: ["I'm too much","I'm not enough","I'm broken","I don't deserve care"],
+      mantra: ["I am worthy of care","I can be kind to me","Slow is still forward","My breath is a home"],
+      number: ["3","4","5"],
+      support_person: ["my calm future self","a safe friend","my trusted person"],
+      urge_reason: ["I felt small","I felt invisible","I wanted relief"],
+      unhelpful_action: ["shut down","people-please","pretend I'm fine"],
+      small_action: ["hand-on-heart breath","sip warm tea","name 3 safe things"],
+      rating: ["7","8","9"],
+      emotion: ["tender","raw","hopeful","relieved"],
+      body_signal: ["soft belly","slow breath","relaxed jaw"],
+      place: ["a quiet corner","the sunny step","the window seat"],
+      value_noun: ["peace","honesty","safety","care"],
+      tool: ["self-hug","10 slow breaths","kind inner voice"]
+    },
+    cynic: {
+      value: ["spite-fueled growth","radical accountability","petty restraint","hydration","tax deductions"],
+      trigger: ["group chaos","family drama","tiny supervisor energy","emotional plot twist","free time unsupervised"],
+      negative_thought: ["send the risky text","I deserve a trophy for suffering","it’s everyone else’s fault"],
+      mantra: ["I will not be the main character of a cautionary tale","Do crimes? No. Do coping skills? Fine."],
+      number: ["3","13","99"],
+      support_person: ["my future therapist","Group Chat of Legends","Accountability Gremlin"],
+      urge_reason: ["it was a Tuesday","my inner raccoon was rummaging","I wanted cable‑news levels of drama"],
+      unhelpful_action: ["stir the pot","text the ex","perform Olympic-level avoidance"],
+      small_action: ["walk it off","hydrate aggressively","do 1 boring healthy thing"],
+      rating: ["6.5","7.25","9.99"],
+      emotion: ["salty","spicy","feral yet hopeful"],
+      body_signal: ["side‑eye reflex","doomscroll thumb","jaw of justice"],
+      place: ["the petty bench","the accountability corner","the regroup zone"],
+      value_noun: ["dignity","tax write‑offs","growth-ish"],
+      tool: ["breathe like you mean it","delete the draft","touch grass"]
+    },
+    shadow: {
+      value: ["truth-telling","boundaries","grief work","accountability","repair","courage"],
+      trigger: ["old shame memory","abandonment fear","conflict","success hangover","powerlessness"],
+      negative_thought: ["I'm unlovable","I'll be rejected","If I speak, I'll lose them"],
+      mantra: ["My needs matter","I can survive feelings","Avoidance costs more later"],
+      number: ["4","5","6","8"],
+      support_person: ["my sponsor","a mentor","my recovery friend"],
+      urge_reason: ["I felt empty","I wanted to numb","I feared conflict"],
+      unhelpful_action: ["self-sabotage","lie by omission","lash out"],
+      small_action: ["name the feeling","ask for support","take a boundary step"],
+      rating: ["6","7","8"],
+      emotion: ["ashamed","angry","lonely","proud after trying"],
+      body_signal: ["tight throat","stomach drop","hot face"],
+      place: ["the hard chair","the mirror","the hallway"],
+      value_noun: ["integrity","repair","truth"],
+      tool: ["urge surf","opposite action","compassionate letter"]
+    }
+  };
+
+  // ---------- Template library ----------
+  const TEMPLATES = [
+    {
+      id:"anthem1",
+      category:"Light & Uplifting",
+      title:"New Day Anthem (Chorus)",
+      text:`Today I choose {value} over {trigger}.
+When my mind yells “{negative_thought}”, I breathe {number} times
+and whisper, “{mantra}.”`
+    },
+    {
+      id:"callin1",
+      category:"Radio Call‑In",
+      title:"Caller #3 Confession",
+      text:`I called {support_person} because {urge_reason}.
+Instead of “{unhelpful_action},” I did “{small_action}” and gave myself {rating}/10.
+Right now I feel {emotion} and notice {body_signal}.`
+    },
+    {
+      id:"placehook1",
+      category:"Short Hooks",
+      title:"Where I Stand (Hook)",
+      text:`At {place} I choose {value_noun}.
+When urges spike, I use {tool} and take the next right step.`
+    },
+    {
+      id:"cynic1",
+      category:"Cynics Anonymous™",
+      title:"Relapse Prevention (But Make It Dramatic)",
+      text:`Triggered by {trigger}, my brain pitched “{unhelpful_action}.”
+I countered with {small_action}. Score: {rating}/10. Motto: “{mantra}.”`
+    },
+    {
+      id:"angel1",
+      category:"🕊️ Angel Questions",
+      title:"Soft Landing (Refrain)",
+      text:`Dear body, I hear {body_signal}. Dear heart, I feel {emotion}.
+I am practicing {value} with myself. My whisper: “{mantra}.”`
+    },
+    {
+      id:"shadow1",
+      category:"🪞 Heavy Hitters",
+      title:"Boundary Chorus",
+      text:`When {trigger} shows up, I name it.
+I choose {value} and take {small_action}. If fear says “{negative_thought},” I answer “{mantra}.”`
+    },
+    {
+      id:"script1",
+      category:"Host Script",
+      title:"DJ Intro",
+      text:`“You’re tuned to Recovery Radio. Today’s theme is {value}.
+If you’re feeling {emotion}, try {tool} as we roll into the next track.”`
+    },
+    {
+      id:"dedication1",
+      category:"Dedications",
+      title:"Song Dedication",
+      text:`This one goes out to {support_person}, for the day {urge_reason}.
+From me, practicing {value} — rating myself a {rating}/10 for showing up.`
+    },
+    {
+      id:"minute1",
+      category:"60‑Second Song",
+      title:"Ultra‑Short Verse",
+      text:`I felt {emotion}, heard “{negative_thought},” and nearly did {unhelpful_action}.
+I paused {number} breaths, chose {value}, and did {small_action}.`
+    }
+  ];
+
+  // ---------- Helpers ----------
+  const categoryEl = document.getElementById("category");
+  const templateEl = document.getElementById("template");
+  const fieldsEl = document.getElementById("fields");
+  const outputEl = document.getElementById("output");
+  const groupModeEl = document.getElementById("groupMode");
+  const progressBar = document.getElementById("progressBar");
+  const toneEl = document.getElementById("tone");
+  const templateRawEl = document.getElementById("templateRaw");
+
+  const placeholderRegex = /\{([a-zA-Z0-9_]+)\}/g;
+
+  let currentTemplate = null;
+  let fieldOrder = [];
+  let revealIndex = 0;
+
+  function uniq(arr){ return [...new Set(arr)]; }
+
+  function initCategories(){
+    const cats = uniq(TEMPLATES.map(t => t.category));
+    categoryEl.innerHTML = cats.map((c,i)=>`<option value="${c}" ${i===0?"selected":""}>${c}</option>`).join("");
+    populateTemplates();
+  }
+
+  function populateTemplates(){
+    const cat = categoryEl.value;
+    const list = TEMPLATES.filter(t => t.category === cat);
+    templateEl.innerHTML = list.map((t,i)=>`<option value="${t.id}" ${i===0?"selected":""}>${t.title}</option>`).join("");
+    setTemplate(list[0].id);
+  }
+
+  function setTemplate(id){
+    currentTemplate = TEMPLATES.find(t=>t.id===id);
+    templateRawEl.textContent = currentTemplate.text.trim();
+    buildFields();
+    buildOutput();
+  }
+
+  function extractPlaceholders(text){
+    const names = [];
+    let m;
+    while((m = placeholderRegex.exec(text))){
+      names.push(m[1]);
+    }
+    return uniq(names);
+  }
+
+  function wordbankFor(name){
+    const pack = TONE[toneEl.value] || TONE.standard;
+    return pack[name] || [];
+  }
+
+  function chip(label, value, input){
+    const el = document.createElement("button");
+    el.type = "button";
+    el.className = "chip";
+    el.textContent = label;
+    el.addEventListener("click", ()=>{ input.value = value; buildOutput(); });
+    return el;
+  }
+
+  function randomFrom(arr){
+    return arr[Math.floor(Math.random()*arr.length)];
+  }
+
+  function buildFields(){
+    fieldsEl.innerHTML = "";
+    const names = extractPlaceholders(currentTemplate.text);
+    fieldOrder = names;
+    revealIndex = 0;
+    updateGroupMode();
+
+    names.forEach((name, idx)=>{
+      const wrap = document.createElement("div");
+      wrap.className = "field";
+      wrap.dataset.name = name;
+
+      const lab = document.createElement("label");
+      lab.textContent = `Fill: {${name}}`;
+      wrap.appendChild(lab);
+
+      const row = document.createElement("div");
+      row.className = "field-row";
+
+      const input = document.createElement("input");
+      input.type = "text";
+      input.placeholder = placeholderHint(name);
+      input.maxLength = 80;
+      input.setAttribute("aria-label", `Value for ${name}`);
+      input.addEventListener("input", buildOutput);
+      row.appendChild(input);
+
+      const btnShuffle = document.createElement("button");
+      btnShuffle.type = "button";
+      btnShuffle.textContent = "🎲";
+      btnShuffle.title = "Suggest a word";
+      btnShuffle.addEventListener("click", ()=>{
+        const bank = wordbankFor(name);
+        if(bank.length){ input.value = randomFrom(bank); buildOutput(); }
+      });
+      row.appendChild(btnShuffle);
+
+      wrap.appendChild(row);
+
+      const bank = wordbankFor(name);
+      if(bank.length){
+        const chips = document.createElement("div");
+        chips.className = "chipbar";
+        bank.slice(0,8).forEach(v=> chips.appendChild(chip(v,v,input)) );
+        wrap.appendChild(chips);
+      } else {
+        const hint = document.createElement("div");
+        hint.className = "hint";
+        hint.textContent = "Tip: any short word or phrase fits here.";
+        wrap.appendChild(hint);
+      }
+
+      fieldsEl.appendChild(wrap);
+    });
+
+    updateProgress();
+  }
+
+  function placeholderHint(name){
+    const hints = {
+      value:"a value (e.g., honesty)",
+      trigger:"a trigger (e.g., boredom)",
+      negative_thought:"a sticky thought",
+      number:"3–8",
+      mantra:"a short helpful phrase",
+      support_person:"a person or future self",
+      urge_reason:"why the urge showed up",
+      unhelpful_action:"the thing you avoided",
+      small_action:"a tiny helpful action",
+      rating:"1–10",
+      emotion:"a feeling",
+      body_signal:"a body sensation",
+      place:"a place you stand",
+      value_noun:"a noun value (e.g., dignity)",
+      tool:"a coping tool"
+    };
+    return hints[name] || name;
+  }
+
+  function getInputs(){
+    const map = {};
+    fieldsEl.querySelectorAll(".field").forEach(f => {
+      const name = f.dataset.name;
+      const val = f.querySelector("input").value.trim();
+      map[name] = val;
+    });
+    return map;
+  }
+
+  function buildOutput(){
+    if(!currentTemplate) return;
+    let text = currentTemplate.text;
+    const data = getInputs();
+    text = text.replace(placeholderRegex, (_,key)=> data[key] && data[key].length ? data[key] : `{${key}}`);
+    outputEl.textContent = text.trim();
+  }
+
+  function updateGroupMode(){
+    const enabled = groupModeEl.checked;
+    const fields = [...fieldsEl.querySelectorAll(".field")];
+    fields.forEach((f,i)=>{
+      f.style.display = (!enabled || i <= revealIndex) ? "" : "none";
+    });
+  }
+
+  function updateProgress(){
+    const total = fieldOrder.length || 1;
+    const shown = Math.min(revealIndex+1, total);
+    const pct = Math.round((shown/total)*100);
+    progressBar.style.width = pct + "%";
+  }
+
+  function nextField(){
+    if(revealIndex < fieldOrder.length - 1){
+      revealIndex++;
+      updateGroupMode();
+      updateProgress();
+      focusLastVisible();
+    }
+  }
+  function prevField(){
+    if(revealIndex > 0){
+      revealIndex--;
+      updateGroupMode();
+      updateProgress();
+      focusLastVisible();
+    }
+  }
+  function focusLastVisible(){
+    const visibles = [...fieldsEl.querySelectorAll(".field")].filter(f=>f.style.display!=="none");
+    const last = visibles[visibles.length-1];
+    if(last){
+      const input = last.querySelector("input");
+      input && input.focus();
+    }
+  }
+
+  // Controls
+  document.getElementById("randomAll").addEventListener("click", ()=>{
+    fieldsEl.querySelectorAll(".field").forEach(f=>{
+      const name = f.dataset.name;
+      const bank = wordbankFor(name);
+      const input = f.querySelector("input");
+      if(bank.length){ input.value = randomFrom(bank); }
+    });
+    buildOutput();
+  });
+
+  document.getElementById("clearAll").addEventListener("click", ()=>{
+    fieldsEl.querySelectorAll("input").forEach(i=> i.value = "");
+    buildOutput();
+  });
+
+  document.getElementById("resetAll").addEventListener("click", ()=>{
+    initCategories();
+    buildOutput();
+  });
+
+  document.getElementById("build").addEventListener("click", buildOutput);
+
+  document.getElementById("copyOut").addEventListener("click", async ()=>{
+    try{
+      await navigator.clipboard.writeText(outputEl.textContent);
+      alert("Copied to clipboard!");
+    }catch(e){
+      alert("Copy failed. Select text and press Ctrl/Cmd + C.");
+    }
+  });
+
+  document.getElementById("downloadTxt").addEventListener("click", ()=>{
+    const blob = new Blob([outputEl.textContent], {type:"text/plain"});
+    const a = document.createElement("a");
+    a.href = URL.createObjectURL(blob);
+    a.download = "recovery-madlib.txt";
+    a.click();
+    URL.revokeObjectURL(a.href);
+  });
+
+  document.getElementById("printOut").addEventListener("click", ()=>{
+    window.print();
+  });
+
+  groupModeEl.addEventListener("change", ()=>{
+    revealIndex = 0;
+    updateGroupMode();
+    updateProgress();
+    focusLastVisible();
+  });
+  document.getElementById("nextField").addEventListener("click", nextField);
+  document.getElementById("prevField").addEventListener("click", prevField);
+
+  document.getElementById("showTemplateText").addEventListener("click", ()=>{
+    templateRawEl.style.display = templateRawEl.style.display === "none" ? "block" : "none";
+  });
+
+  categoryEl.addEventListener("change", populateTemplates);
+  templateEl.addEventListener("change", ()=> setTemplate(templateEl.value));
+  toneEl.addEventListener("change", ()=> {
+    // refresh visible chips to the new tone pack suggestions
+    const old = getInputs();
+    buildFields();
+    // keep the previously typed values
+    fieldsEl.querySelectorAll(".field").forEach(f=>{
+      const name = f.dataset.name;
+      if(old[name]) f.querySelector("input").value = old[name];
+    });
+    buildOutput();
+  });
+
+  // Init
+  initCategories();
+  buildOutput();
+
+  // Keyboard: Ctrl/Cmd+Enter to generate
+  document.addEventListener("keydown", (e)=>{
+    if((e.ctrlKey || e.metaKey) && e.key === "Enter"){
+      buildOutput();
+    }
+  });
+
+  </script>
+</body>
+</html>
